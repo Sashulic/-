@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тайна старого особняка</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Раскрытая книга: левая страница — текст, правая — выборы -->
+  <div class="book">
+
+    <!-- ЛЕВАЯ СТРАНИЦА -->
+    <div class="page page-left">
+      <div class="page-content" id="text-page">
+        <!-- Обёртка, которая плавно смещается, чтобы текст всегда был по центру -->
+        <div class="text-inner" id="text-inner"></div>
+      </div>
+    </div>
+
+    <!-- ПРАВАЯ СТРАНИЦА -->
+    <div class="page page-right">
+      <div class="page-content" id="choices-page"></div>
+
+      <!-- "Переворачивающийся лист" — только для анимации -->
+      <div class="flipper" id="flipper" aria-hidden="true">
+        <div class="flipper-face flipper-front"></div>
+        <div class="flipper-face flipper-back"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО ДЛЯ СООБЩЕНИЙ (position: fixed, поверх книги) -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Закрыть">×</button>
+      <div class="modal-text" id="modal-text"></div>
+      <button type="button" class="choice-btn modal-btn" id="modal-continue">Продолжить</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
